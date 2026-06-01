@@ -1,0 +1,20 @@
+import random
+
+secret = random.randint(0, 100)
+count = 0
+
+while True:
+    try:
+        guess = int(input("Please input your guess: "))
+        count += 1
+
+        if guess > secret:
+            print("too big")
+        elif guess < secret:
+            print("too small")
+        else:
+            print("The number is {} Predicted {} times, you guessed correctly!".format(secret, count))
+            break
+
+    except ValueError:
+        print("The input must be an integer!")
